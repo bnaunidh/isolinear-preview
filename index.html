@@ -4,20 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Isolinear homepage concept</title>
-<meta name="claude:search" content="Homepage concept for Isolinear, which A/B tests how a sales team sells with AI. A full-screen rope of light, made of 48 sales seats, forks around the headline to test a hypothesis and merges back if it wins. Visitors can pitch a hypothesis, read verdicts by cohort and scrub through the weeks. Near-black with violet and lime.">
-<meta name="description" content="Anyone on your sales team can pitch a hypothesis. Isolinear puts it live for some of your seats, compares that cohort with everyone else, and merges what works.">
+<meta name="claude:search" content="Homepage concept for Isolinear, which A/B tests how a sales team sells with AI. A moving graph shows groups of sales seats forking off main to try a hypothesis and merging back if it works. Scrolling follows one hypothesis from first idea to merge as the graph draws itself. Near-black with violet and lime.">
+<meta name="description" content="Someone on your sales team has a hypothesis. Some of your seats try it on real deals. If it works, everyone sells that way.">
 <!-- Preview only: remove this line before using the page on isolinearhq.com -->
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
-
-<main id="content">
-<section class="hero" id="top">
-  <canvas id="rope" role="img" aria-label="A rope of light made of 48 strands, one per sales seat. Some strands fork away to test a hypothesis, run beside the rest, then merge back if they win."></canvas>
-  <header id="nav">
-    <a class="logo" href="#top" aria-label="Isolinear home"><svg viewBox="0 0 839.7 225" width="134" height="36" aria-hidden="true">
+<header>
+  <a class="logo" href="#top" aria-label="Isolinear home"><svg viewBox="0 0 839.7 225" width="134" height="36" aria-hidden="true">
 <rect x="34" y="82.3" width="26.25" height="108.7" fill="#f2f3f5"></rect>
 <path d="M121.8 193.4Q104.45 193.4 91.58 185.07Q78.7 176.75 73.8 162.6L93.45 153.3Q97.75 162.35 105.23 167.55Q112.7 172.75 121.8 172.75Q129 172.75 133.2 169.62Q137.4 166.5 137.4 161.15Q137.4 157.95 135.7 155.85Q134 153.75 131.15 152.25Q128.3 150.75 124.8 149.8L107 144.8Q93.25 140.9 86.2 132.62Q79.15 124.35 79.15 113.15Q79.15 103.15 84.25 95.7Q89.35 88.25 98.45 84.07Q107.55 79.9 119.2 79.9Q134.6 79.9 146.45 87.3Q158.3 94.7 163.2 108.05L143.35 117.35Q140.55 110 133.95 105.65Q127.35 101.3 119.05 101.3Q112.45 101.3 108.63 104.25Q104.8 107.2 104.8 112.1Q104.8 115.1 106.4 117.25Q108 119.4 110.95 120.85Q113.9 122.3 117.6 123.4L135.1 128.6Q148.55 132.55 155.78 140.62Q163 148.7 163 160.25Q163 170.1 157.8 177.55Q152.6 185 143.4 189.2Q134.2 193.4 121.8 193.4Z" fill="#f2f3f5"></path>
 <path d="M232.4 193.4Q216.45 193.4 203.38 186.03Q190.3 178.65 182.55 165.8Q174.8 152.95 174.8 136.6Q174.8 120.15 182.53 107.4Q190.25 94.65 203.3 87.27Q216.35 79.9 232.4 79.9Q248.45 79.9 261.43 87.25Q274.4 94.6 282.1 107.35Q289.8 120.1 289.8 136.6Q289.8 153 282.02 165.85Q274.25 178.7 261.27 186.05Q248.3 193.4 232.4 193.4ZM232.4 169.4Q241.25 169.4 248 165.2Q254.75 161 258.65 153.55Q262.55 146.1 262.55 136.6Q262.55 127.1 258.65 119.77Q254.75 112.45 248 108.17Q241.25 103.9 232.4 103.9Q223.55 103.9 216.73 108.17Q209.9 112.45 205.98 119.77Q202.05 127.1 202.05 136.6Q202.05 146.1 205.98 153.55Q209.9 161 216.73 165.2Q223.55 169.4 232.4 169.4Z" fill="#f2f3f5"></path>
@@ -30,139 +26,67 @@
 <circle cx="47.12" cy="51" r="17" fill="#c6f432"></circle>
 <circle cx="365.12" cy="51" r="17" fill="#8b7bff"></circle>
 </svg></a>
-    <nav aria-label="Main">
-      <a href="#life">How it works</a>
-      <a href="#proof">The proof</a>
-      <a href="#record">The record</a>
-      <a href="https://isolinearhq.com/faq/">FAQ</a>
-    </nav>
-    <a class="btn" href="https://isolinearhq.com/demo/">Book a demo</a>
-  </header>
+  <nav aria-label="Main"><a href="#story">How it works</a><a href="https://isolinearhq.com/faq/">FAQ</a></nav>
+  <a class="btn" href="https://isolinearhq.com/demo/">Book a demo</a>
+</header>
 
-  <div class="tag" id="tag-up" aria-hidden="true"></div>
-  <div class="tag" id="tag-main" aria-hidden="true"></div>
-  <div class="tag" id="tag-down" aria-hidden="true"></div>
-
-  <div class="say">
-    <h1 id="h1" aria-label="A/B test how your team sells">A/B test how your team <span id="phrase">handles price</span></h1>
-    <p>Anyone can pitch a hypothesis. It goes live for some of your seats, and if that cohort does better, it merges into how everyone sells.</p>
-    <div class="cta" id="cta"><a class="btn" href="https://isolinearhq.com/demo/">Book a demo</a><a class="btn ghost" href="#life">Follow one hypothesis</a></div>
+<main id="content">
+<section class="hero" id="top">
+  <h1><span>Fork your playbook.</span> <span>Merge what sells.</span></h1>
+  <p>Someone on your team has a hypothesis. Some of your seats try it on real deals. If it works, everyone sells that way.</p>
+  <div class="graph">
+    <canvas id="live" role="img" aria-label="A moving timeline of a sales team’s experiments. Main is 48 strands, one per seat. Groups of strands fork off to try a hypothesis, run beside main for a few weeks, then merge back if it works or close if it does not."></canvas>
+    <div class="tips" aria-hidden="true"><div class="tip" id="tip-up"></div><div class="tip on" id="tip-main"></div><div class="tip" id="tip-down"></div></div>
   </div>
-
-  <form id="pitch">
-    <div class="bar" id="bar">
-      <input id="hyp" type="text" maxlength="80" autocomplete="off" aria-label="Your hypothesis" placeholder="What should your team try next?">
-      <div class="step" role="group" aria-label="Seats that get it">
-        <button type="button" id="less" aria-label="Fewer seats">−</button>
-        <output id="seatn" aria-live="polite">18 seats</output>
-        <button type="button" id="more" aria-label="More seats">+</button>
-      </div>
-      <button class="btn" type="submit">Fork main</button>
-    </div>
-    <div class="chips" id="chips"></div>
-    <p id="status" role="status">Pitch one and watch it fork. Simulated team of 48 seats, invented data.</p>
-  </form>
-  <button id="pause" type="button">Pause</button>
+  <div class="note"><p>Each line is one seat on your sales team. Invented data.</p><button id="pause" type="button">Pause</button></div>
 </section>
 
-<section id="always">
-  <div class="wrap">
-    <h2 class="mid">One main.<br>Always something in test.</h2>
-    <p class="sub mid">Two hypotheses can run at once, so nobody waits for a turn. Each merge lifts the line the next one has to beat.</p>
-    <div class="frame">
-      <div class="inner graph" id="graph">
-        <canvas id="live" role="img" aria-label="A moving timeline of experiments. Groups of seats leave main, run for a few weeks, then merge or close."></canvas>
-        <div class="tips" aria-hidden="true"><div class="tip" id="tip-up"></div><div class="tip on" id="tip-main"></div><div class="tip" id="tip-down"></div></div>
+<section class="story" id="story">
+  <h2>Follow one hypothesis</h2>
+  <div class="cols">
+    <div class="stage"><div id="stage">
+      <canvas id="tale" role="img" aria-label="One graph, drawn as you scroll: 48 seats on main, 24 fork off, run alongside, and merge back. A later test of 12 seats goes badly and is pulled."></canvas>
+      <div aria-hidden="true">
+        <p class="lab" id="l-start"><span>48 seats</span><b>30.0%</b></p>
+        <p class="lab up" id="l-try"><span></span><b></b></p>
+        <p class="lab" id="l-rest"><span>The other 24</span><b>30.0%</b></p>
+        <p class="lab up win" id="l-all"><span>All 48 seats</span><b>33.3%</b></p>
+        <p class="lab" id="l-bad"><span></span><b></b></p>
       </div>
-      <div class="cap"><div><h3>Your team’s experiments, as they happen</h3><p>One strand is one seat. The percentage is trials that go on to request a proposal. Invented data.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="life">
-  <div class="wrap">
-    <h2>The life of<br>one hypothesis</h2>
-    <p class="sub">What forks is a skill: the instructions your team’s AI assistant follows for one job, such as call prep or a proposal.</p>
-    <div class="bento">
-      <article class="frame c5">
-        <div class="inner pitchart">
-          <blockquote>When Corvanta is in the deal, stop competing on price. Lead with time to go live.</blockquote>
-          <div class="who"><i>AE</i><span>Account executive<br>Mid-market</span></div>
-        </div>
-        <div class="cap"><div><h3>Pitch</h3><p>A few sentences from whoever has the idea. Paste in a battlecard if you have one.</p></div></div>
-      </article>
-      <article class="frame c7">
-        <div class="inner diff" aria-label="Change to the competitive positioning skill">
-          <div class="file"><span>Competitive positioning</span><em>Approved by VP of sales</em></div>
-          <p>Before the call, check which vendors are in the deal.</p>
-          <del>If Corvanta comes up, match their price.</del>
-          <ins>If Corvanta comes up, lead with time to go live: two weeks for us, a quarter for them.</ins>
-          <p>Close with one question about their timeline.</p>
-        </div>
-        <div class="cap"><div><h3>Fork</h3><p>Isolinear drafts the change. A sales leader reads the exact wording and approves it. Nothing goes live unsigned.</p></div></div>
-      </article>
-      <article class="frame c7">
-        <div class="inner"><canvas id="anatomy" class="still" role="img" aria-label="24 of 48 strands leave main, run beside it, and merge back. Afterwards all 48 carry the change."></canvas></div>
-        <div class="cap"><div><h3>Run</h3><p>The chosen seats get it on their next request. The rest keep today’s skill, over the same weeks, in the same market.</p></div></div>
-      </article>
-      <article class="frame c5">
-        <div class="inner mergeart"><div class="grid" id="g-merge" aria-hidden="true"></div><p>Live for all 48 seats</p></div>
-        <div class="cap"><div><h3>Merge</h3><p>If the cohort does better, roll it out. It becomes main, and the next hypothesis forks from there.</p></div></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="proof">
-  <div class="wrap">
-    <h2>Two cohorts.<br>One number between them.</h2>
-    <p class="sub">You choose the funnel step before launch and it stays locked. Every test ends in one of five verdicts, in a plain sentence.</p>
-    <div class="frame app">
-      <div class="inner side" id="side" role="group" aria-label="Choose a verdict to look at"></div>
-      <div class="inner stage">
-        <div class="top"><div><h3 id="p-name"></h3><p>Trial activated to proposal requested</p></div>
-          <div class="scrub"><label for="week">Week <output id="weekn" for="week">6</output> of 6</label><input id="week" type="range" min="1" max="6" step="1" value="6"></div></div>
-        <div class="cohorts">
-          <figure><figcaption><span>The branch, 24 seats</span><strong id="r-b"></strong><small id="c-b"></small></figcaption><canvas id="dots-b" role="img" aria-label="Deals worked by the 24 seats on the branch"></canvas></figure>
-          <figure><figcaption><span>Main, 24 seats</span><strong id="r-m"></strong><small id="c-m"></small></figcaption><canvas id="dots-m" role="img" aria-label="Deals worked by the 24 seats on main"></canvas></figure>
-        </div>
-        <p class="verdict" aria-live="polite"><strong id="v-lift"></strong><span id="v-text"></span></p>
-      </div>
-    </div>
-    <p class="fine">Each dot is a deal, and the bright ones moved on. Example, invented data.</p>
+    </div></div>
+    <ol id="chapters">
+      <li><h3>Someone has a hypothesis</h3>
+        <p>An account executive keeps losing to the same competitor, and thinks the team is having the wrong conversation. Today, 30.0% of trials go on to request a proposal.</p>
+        <blockquote>“When Corvanta is in the deal, stop competing on price. Lead with how fast we go live.”</blockquote></li>
+      <li><h3>Half the team tries it</h3>
+        <p>Isolinear writes it into the AI assistant your reps already sell with, and a sales leader approves the wording. On their next request, 24 seats get the new way. The other 24 carry on as before.</p>
+        <div class="diff"><del>If Corvanta comes up, match their price.</del><ins>If Corvanta comes up, lead with time to go live.</ins></div></li>
+      <li><h3>The deals decide</h3>
+        <p>Same weeks, same market, two groups. For the seats trying it, 33.3% of trials go on to request a proposal. For everyone else, it is 30.0%.</p>
+        <p class="big">The odds are about 8 to 1 that it helps.</p></li>
+      <li><h3>It becomes how everyone sells</h3>
+        <p>The change merges into main. All 48 seats have it, with no training and no kickoff deck, and 33.3% is the new number to beat.</p></li>
+      <li><h3>Then the next one forks</h3>
+        <p>Not every hypothesis holds up. This one, discounting in the first follow-up, hurt. So it was pulled, only 12 seats ever used it, and main never moved.</p></li>
+    </ol>
   </div>
 </section>
 
 <section id="record">
   <div class="wrap">
-    <h2>Anyone can pitch.<br>The funnel decides.</h2>
-    <p class="sub">A new rep’s hunch and the VP’s conviction get the same fair test. Misses stay on the record, so nobody runs the same idea again next year.</p>
-    <div class="frame"><div class="inner log" id="log" role="table" aria-label="Example record of hypotheses, oldest first"></div></div>
-    <p class="fine">Example, invented data. Each result is measured against main as it stood at the time.</p>
-  </div>
-</section>
-
-<section id="trust">
-  <div class="wrap">
-    <h2>What it touches,<br>and what it doesn’t</h2>
-    <div class="facts">
-      <div class="frame"><h3>Lives in Claude</h3><p>Your organization installs one plugin. Reps keep working the way they do now.</p></div>
-      <div class="frame"><h3>Never sees conversations</h3><p>It serves the approved skill text. It does not see prompts, chats or files.</p></div>
-      <div class="frame"><h3>Read-only on your CRM</h3><p>It counts deals moving through the step you chose. It never writes back.</p></div>
-      <div class="frame"><h3>Pulls harm by itself</h3><p>On clear harm every seat is back on main, and you hear the same day.</p></div>
-    </div>
+    <h2>Keep going, and it adds up</h2>
+    <p class="sub">Anyone can pitch, from a new rep to the VP. What works raises main for everybody. What doesn’t costs a few seats a few weeks.</p>
+    <div class="log" id="log" role="table" aria-label="Example record of hypotheses, oldest first"></div>
+    <p class="fine">Invented data. Main is the share of trials that go on to request a proposal.</p>
   </div>
 </section>
 
 <section id="demo">
   <div class="close">
-    <canvas id="ropeend" aria-hidden="true"></canvas>
-    <div>
-      <h2>Bring a hypothesis.<br>Leave with a verdict.</h2>
-      <p>We are taking on our first design partners. In a 30-minute demo you pitch a change of your own and follow it to a verdict, on a simulated company with nothing to connect.</p>
-      <a class="btn" href="https://isolinearhq.com/demo/">Book a demo</a>
-    </div>
-    <ul aria-label="It is a fit if"><li>Your sales team has 30 or more people</li><li>AI is already part of the work, every day</li><li>You will put your own beliefs to the test</li></ul>
+    <h2>What’s your hypothesis?</h2>
+    <p>We are taking on our first design partners: sales teams of 30 or more who already use AI every day. Bring one to a 30-minute demo and follow it all the way to a verdict.</p>
+    <a class="btn" href="https://isolinearhq.com/demo/">Book a demo</a>
+    <ul><li>Lives in Claude, through one plugin</li><li>Never sees your reps’ conversations</li><li>Read-only on your CRM</li></ul>
   </div>
 </section>
 </main>
@@ -188,7 +112,6 @@
     <p class="fine">© 2026 Isolinear</p>
   </div>
 </footer>
-<script src="hero.js?v=2"></script>
-<script src="graph.js?v=2"></script>
+<script src="graph.js?v=3"></script>
 </body>
 </html>

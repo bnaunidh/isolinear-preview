@@ -96,9 +96,9 @@ const S = { now: 0, exps: [], next: [0, 230], idx: 0, rate: 30 };
 let G = {};
 
 function geometry() {
-  const w = cv.clientWidth, small = innerWidth <= 820;
+  const w = cv.clientWidth, small = innerWidth <= 820, right = Math.max(32, (w - 1224) / 2 + 32);
   G = small ? { small, head: w - 18, gap: 1.9, off: 100, D: 95, run: 190, speed: 24, climb: 12, week: 48, yc: 156 }
-            : { small, head: w - 280, gap: 2.6, off: 128, D: 150, run: 330, speed: 36, climb: 13, week: 80, yc: 206 };
+            : { small, head: w - right - 262, gap: 2.7, off: 134, D: 150, run: 330, speed: 36, climb: 13, week: 80, yc: 214 };
 }
 const active = lane => S.exps.find(e => e.lane === lane && e.t1 === Infinity);
 
@@ -191,10 +191,10 @@ function place() {
     const run = e.t1 === Infinity, lift = reading(e), base = e.before || S.rate;
     if (run) out += e.seats.length;
     put(el, G.yc + s * e.off, s, e.name, base * (1 + lift / 100), run ? pct(lift) + ' against main' : e.win ? 'Merging into main' : e.harm ? 'Pulled, back to main' : 'Closed, back to main',
-      run ? `Live for ${e.seats.length} of ${N} seats, week ${Math.floor((S.now - e.t0) / G.week) + 1}` : `${e.seats.length} seats rejoining main`,
+      run ? `${e.seats.length} of ${N} seats trying it, week ${Math.floor((S.now - e.t0) / G.week) + 1}` : `${e.seats.length} seats rejoining main`,
       run ? '#ab9fff' : e.win ? '#c6f432' : e.harm ? '#ff7a66' : '#b4b8c0');
   }
-  put($('tip-main'), G.yc, 1, 'Main', S.rate, 'the version to beat', `${N - out} seats selling with it now`, '#f2f3f5');
+  put($('tip-main'), G.yc, 1, 'Main', S.rate, 'everyone else', `${N - out} of ${N} seats`, '#f2f3f5');
 }
 
 function advanceBy(px) { for (let d = 0; d < px; d += 4) advance(4); }
@@ -208,90 +208,80 @@ let lastW = cv.clientWidth;
 const heroSize = new ResizeObserver(() => { if (cv.clientWidth !== lastW) { lastW = cv.clientWidth; restart(); } });
 heroSize.observe(cv);
 
-let seen = true, last = 0;
+let seen = true, last = 0, paused = false;
+$('pause').addEventListener('click', () => { paused = !paused; $('pause').textContent = paused ? 'Play' : 'Pause'; });
 const heroSeen = new IntersectionObserver(([e]) => { seen = e.isIntersecting; });
 heroSeen.observe(cv);
 if (!still) requestAnimationFrame(function tick(t) {
   const dt = Math.min(50, t - last); last = t;
-  if (seen && !window.isoPaused) { advance(dt / 1000 * G.speed); draw(); }
+  if (seen && !paused) { advance(dt / 1000 * G.speed); draw(); }
   requestAnimationFrame(tick);
 });
 
-/* ---------- still graphs ---------- */
-const half = shuffled(N).slice(0, 24).sort((a, b) => a - b);
-function scene(canvas, make) {
-  const paint = () => {
-    const [c, w, h] = fit(canvas), o = make(w, h);
-    o.now = o.head = w;
-    const r = strands(c, o); endings(c, o, r);
-  };
-  const size = new ResizeObserver(paint); size.observe(canvas); paint();
+/* ---------- the story: one graph, drawn up to wherever the reader is ---------- */
+const tale = $('tale'), steps = [...$('chapters').children];
+const crew = shuffled(N).slice(0, 24).sort((a, b) => a - b), few = shuffled(N).slice(0, 12).sort((a, b) => a - b);
+/* how far across the graph each chapter takes you */
+const STOPS = [.085, .27, .415, .62, .985];
+/* where the drawing ends on screen at each stop: early on we are zoomed in, then time pulls back */
+const EDGE = [.5, .72, .86, .92, .985];
+function edge(v) { let i = 1; while (i < 4 && v > STOPS[i]) i++; return EDGE[i - 1] + (EDGE[i] - EDGE[i - 1]) * clamp((v - STOPS[i - 1]) / (STOPS[i] - STOPS[i - 1])); }
+let at = STOPS[0], drawn = -1;
+function label(id, x, y, show, text, value, color) {
+  const el = $(id);
+  /* a label not reached yet is parked at 0, or it would widen the page */
+  el.style.opacity = clamp(show); el.style.left = '0px'; el.style.top = y + 'px';
+  if (text) { el.children[0].textContent = text; el.children[1].textContent = value; }
+  if (color) el.style.setProperty('--c', color);
+  if (show > 0) el.style.left = Math.min(x, tale.clientWidth - el.offsetWidth) + 'px';
 }
-scene($('anatomy'), (w, h) => {
-  const gap = h / 105, D = w * .15;
-  return { gap, D, yc: h * .7, climb: h * .06, exps: [{ seats: half, t0: w * .25, t1: w * .75, off: -h * .47, win: true, col: rgba(VIOLET, .95) }] };
-});
-
-$('g-merge').innerHTML = '<i></i>'.repeat(N);
-
-/* ---------- five verdicts, two cohorts ---------- */
-/* running totals of deals that moved on, out of 100 more each week */
-const MAINWON = [33, 62, 91, 121, 150, 180];
-const CASES = [
-  { v: 'Clear win', name: 'Send the recap before the call ends', won: [34, 70, 108, 142, 179, 214], k: { win: true }, say: () => 'A gap this large would turn up by chance less than 1 time in 20. Merge it for everyone.' },
-  { v: 'Probably better', name: 'Lead with time to go live, not price', won: [31, 66, 101, 133, 167, 200], k: { win: true, soft: true }, say: o => `The odds are about ${o} to 1 that it helps. Merge it as provisional, and let a later test confirm it.` },
-  { v: 'Inconclusive', name: 'Open proposals with the buyer’s own goal', won: [29, 63, 90, 124, 153, 183], k: {}, say: () => 'Not enough to call either way, and the verdict says so. Keep main, or merge on your own judgment.' },
-  { v: 'Probably worse', name: 'Shorten call prep to one line', won: [30, 56, 84, 109, 135, 162], k: {}, say: o => `The odds are about ${o} to 1 that it hurts. The branch closes, and only its cohort ever saw it.` },
-  { v: 'Clear harm', name: 'Discount in the first follow-up', won: [22, 41, 62], k: { harm: true }, say: () => 'Pulled in week 3 without waiting for you. Everyone is back on main, and you are told the same day.' },
-];
-const HUE = [rgba(LIME, .95), rgba(LIME, .6), rgba(VIOLET, .9), rgba(INK, .45), rgba(CORAL, .95)];
-$('side').innerHTML = CASES.map((c, i) => `<button type="button" data-i="${i}"><canvas aria-hidden="true"></canvas><span><b>${c.v}</b><small>${c.name}</small></span></button>`).join('');
-[...$('side').children].forEach((b, i) => {
-  scene(b.firstChild, (w, h) => ({ gap: h / 88, lw: .5, D: w * .2, yc: h * .68, climb: CASES[i].k.win ? h * .08 : 0,
-    exps: [{ ...CASES[i].k, seats: half, t0: w * .1, t1: w * (CASES[i].k.harm ? .4 : .58), off: -h * .4, col: HUE[i], softCol: HUE[1] }] }));
-  b.addEventListener('click', () => { pick = i; $('week').value = CASES[i].won.length; cohorts(); });
-});
-const deals = won => won.flatMap((v, w) => { const hit = new Set(shuffled(100).slice(0, v - (won[w - 1] || 0))); return [...Array(100)].map((_, i) => hit.has(i)); });
-const mainDeals = deals(MAINWON);
-CASES.forEach(c => { c.deals = deals(c.won); });
-const cdf = z => { const t = 1 / (1 + .2316419 * Math.abs(z)), p = .3989423 * Math.exp(-(z ** 2) / 2) * t * (.3193815 + t * (-.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; };
-let pick = 1;
-function dots(el, list, n, hue) {
-  const cols = el.clientWidth < 300 ? 24 : 30, s = el.clientWidth / cols, rows = 600 / cols;
-  el.style.height = s * rows + 'px';
-  const [c] = fit(el);
-  for (let i = 0; i < 600; i++) {
-    const hit = i < n && list[i];
-    c.fillStyle = i >= n ? rgba(INK, .08) : hit ? hue : rgba(INK, .24);
-    c.beginPath(); c.arc((Math.floor(i / rows) + .5) * s, (i % rows + .5) * s, s * (hit ? .34 : .17), 0, 7); c.fill();
-  }
+function tell() {
+  const [c, W, h] = fit(tale), w = W * edge(at) / at, gap = Math.min(2.7, h / 190), D = w * .11, now = W * edge(at), climb = h * .045, air = h * .085, mid = h * .5;
+  const a = { seats: crew, t0: w * .1, t1: w * .42, off: -36 * gap - air, win: true };
+  const b = { seats: few, t0: w * .63, t1: w * .79, off: 30 * gap + air, harm: true };
+  const ka = clamp((now - a.t1) / 18), kb = clamp((now - b.t1) / 18);
+  a.col = rgba(mix(VIOLET, LIME, ka), .95); b.col = rgba(mix(VIOLET, CORAL, kb), .95);
+  const exps = [a, b], up = climb * level(exps, now, D);
+  const o = { exps, now, head: now, yc: mid - up, gap, D, climb };
+  const t = strands(c, o); endings(c, o, t);
+  for (const [y, col] of t.tips) { c.fillStyle = col === MAIN || col === TINT[0] ? rgba(INK, 1) : col; c.beginPath(); c.arc(now, y, gap * .72, 0, 7); c.fill(); }
+  const f = clamp((now - a.t0 - D) / (a.t1 - a.t0 - D)), seen = x => (now - x * w) / (w * .04);
+  label('l-start', 0, mid + 24 * gap + 12, 1);
+  label('l-try', w * .195, mid + a.off - 12 * gap - 12, seen(.17), ka ? 'It worked' : '24 seats try it', (33.3 - (1 - f) * 2.6 * Math.cos(f * 7)).toFixed(1) + '%', ka ? '#c6f432' : '#ab9fff');
+  label('l-rest', w * .195, mid + 24 * gap + 12, seen(.17));
+  label('l-all', w * .565, mid - climb - 24 * gap - 12, seen(.56));
+  label('l-bad', w * .72, mid - climb + b.off + 6 * gap + 12, seen(.71), kb ? 'It hurt, so it’s pulled' : '12 seats try the next', kb ? '−12%' : '…', kb ? '#ff7a66' : '#ab9fff');
 }
-function cohorts() {
-  const C = CASES[pick], last = C.won.length, w = Math.min(+$('week').value, last), n = w * 100, done = w === last;
-  $('week').value = w; $('weekn').textContent = w; $('p-name').textContent = C.name;
-  [...$('side').children].forEach((b, i) => b.setAttribute('aria-pressed', i === pick));
-  const b = C.won[w - 1] / n, m = MAINWON[w - 1] / n, hue = done ? [rgba(LIME, 1), rgba(LIME, 1), '#ab9fff', rgba(INK, .8), rgba(CORAL, 1)][pick] : '#ab9fff';
-  $('proof').style.setProperty('--hue', hue);
-  for (const [k, v, won] of [['b', b, C.won], ['m', m, MAINWON]]) { $('r-' + k).textContent = (v * 100).toFixed(1) + '%'; $('c-' + k).textContent = `${won[w - 1]} of ${n} deals moved on`; }
-  dots($('dots-b'), C.deals, n, hue); dots($('dots-m'), mainDeals, n, rgba(INK, .95));
-  const p = cdf((b - m) / Math.sqrt((b * (1 - b) + m * (1 - m)) / n)), odds = Math.round(Math.max(p, 1 - p) / Math.min(p, 1 - p));
-  $('v-lift').textContent = pct((b / m - 1) * 100);
-  $('v-text').textContent = done ? `${C.v}. ${C.say(odds)}` : 'As it stands, but too early to call. The length was set before launch, so the verdict waits for week 6.';
+/* where the reader is: slide between stops as each chapter passes the reading line */
+function reach() {
+  const line = innerHeight * (innerWidth <= 900 ? .72 : .5), y = steps.map(s => { const b = s.getBoundingClientRect(); return b.top + b.height / 2; });
+  if (line <= y[0]) return STOPS[0];
+  for (let i = 1; i < y.length; i++) if (line < y[i]) return STOPS[i - 1] + (STOPS[i] - STOPS[i - 1]) * ease(((line - y[i - 1]) / (y[i] - y[i - 1]) - .15) / .7);
+  return STOPS[STOPS.length - 1];
 }
-$('week').addEventListener('input', cohorts);
-const dotSize = new ResizeObserver(cohorts); dotSize.observe(document.querySelector('.cohorts')); cohorts();
+const taleSize = new ResizeObserver(() => { drawn = -1; tell(); }); taleSize.observe(tale);
+let pending = false;
+function follow() {
+  const to = reach();
+  at = still || Math.abs(to - at) < .0008 ? to : at + (to - at) * .14;
+  if (at !== drawn) { drawn = at; tell(); }
+  pending = at !== to;
+  if (pending) requestAnimationFrame(follow);
+}
+addEventListener('scroll', () => { if (!pending) { pending = true; requestAnimationFrame(follow); } }, { passive: true });
+at = reach(); tell();
 
 /* ---------- the record ---------- */
 const LOG = [
-  ['Lead with time to go live, not price', 'Account executive, mid-market', 24, 11], ['Send the proposal within an hour of the call', 'Sales manager', 24, -4],
+  ['Lead with time to go live, not price', 'Account executive, mid-market', 24, 11], ['Discount in the first follow-up', 'Sales manager', 12, -12],
   ['Name the cost of waiting in call prep', 'New rep, second month', 24, 6], ['Open proposals with the buyer’s own goal', 'VP of sales', 24, 0],
   ['Offer a security review before they ask', 'Solutions engineer', 24, 8], ['Bring one customer story per industry', 'Account executive, enterprise', 16, null],
 ];
 let main = 30;
-$('log').innerHTML = '<div class="row th" role="row"><span role="columnheader">Hypothesis</span><span role="columnheader">Seats</span><span role="columnheader">Result</span><span role="columnheader">Main afterwards</span></div>' + LOG.map(([t, who, seats, lift]) => {
+$('log').innerHTML = '<div class="row th" role="row"><span role="columnheader">Hypothesis</span><span role="columnheader">Tried by</span><span role="columnheader">Result</span><span role="columnheader">Main afterwards</span></div>' + LOG.map(([t, who, seats, lift]) => {
   if (lift > 0) main *= 1 + lift / 100;
-  const [v, c] = lift === null ? ['In test, week 3', '#ab9fff'] : lift > 0 ? ['Merged, ' + pct(lift), '#c6f432'] : lift ? ['Closed, ' + pct(lift), '#b4b8c0'] : ['No difference', '#b4b8c0'];
-  return `<div class="row" role="row"><span role="cell"><b>${t}</b><small>Pitched by: ${who}</small></span><span role="cell">${seats} of ${N}</span><span role="cell" class="v" style="--c:${c}">${v}</span><span role="cell" class="meter" style="--w:${main / 40};--b:${lift === null ? '#6553e8' : lift > 0 ? '#c6f432' : '#5b606a'}"><i></i>${lift === null ? 'Undecided' : main.toFixed(1) + '%'}</span></div>`;
+  const [v, c] = lift === null ? ['Being tried now', '#ab9fff'] : lift > 0 ? ['Merged, ' + pct(lift), '#c6f432'] : lift ? ['Pulled, ' + pct(lift), '#ff8d7b'] : ['No difference', '#b4b8c0'];
+  return `<div class="row" role="row"><span role="cell"><b>${t}</b><small>${who}</small></span><span role="cell">${seats} seats</span><span role="cell" class="v" style="--c:${c}">${v}</span><span role="cell" class="meter" style="--w:${main / 40};--b:${lift === null ? '#6553e8' : lift > 0 ? '#c6f432' : '#5b606a'}"><i></i>${lift === null ? 'Undecided' : main.toFixed(1) + '%'}</span></div>`;
 }).join('');
 
 if (document.fonts) document.fonts.ready.then(draw);
