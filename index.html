@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Isolinear homepage concept</title>
-<meta name="claude:search" content="Homepage concept for Isolinear, which A/B tests how a sales team sells with AI. The hero is a moving branch graph: 48 strands, one per sales seat, fork off main to test a hypothesis and merge back if it wins. Visitors can type their own hypothesis, choose a number of seats and fork it. Dark page with violet and lime.">
+<meta name="claude:search" content="Homepage concept for Isolinear, which A/B tests how a sales team sells with AI. A full-screen rope of light, made of 48 sales seats, forks around the headline to test a hypothesis and merges back if it wins. Visitors can pitch a hypothesis, read verdicts by cohort and scrub through the weeks. Near-black with violet and lime.">
 <meta name="description" content="Anyone on your sales team can pitch a hypothesis. Isolinear puts it live for some of your seats, compares that cohort with everyone else, and merges what works.">
 <!-- Preview only: remove this line before using the page on isolinearhq.com -->
 <meta name="robots" content="noindex">
@@ -12,9 +12,12 @@
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
-<header>
-  <div class="wrap nav">
-    <a href="#top" aria-label="Isolinear home"><svg viewBox="0 0 839.7 225" width="134" height="36" aria-hidden="true">
+
+<main id="content">
+<section class="hero" id="top">
+  <canvas id="rope" role="img" aria-label="A rope of light made of 48 strands, one per sales seat. Some strands fork away to test a hypothesis, run beside the rest, then merge back if they win."></canvas>
+  <header id="nav">
+    <a class="logo" href="#top" aria-label="Isolinear home"><svg viewBox="0 0 839.7 225" width="134" height="36" aria-hidden="true">
 <rect x="34" y="82.3" width="26.25" height="108.7" fill="#f2f3f5"></rect>
 <path d="M121.8 193.4Q104.45 193.4 91.58 185.07Q78.7 176.75 73.8 162.6L93.45 153.3Q97.75 162.35 105.23 167.55Q112.7 172.75 121.8 172.75Q129 172.75 133.2 169.62Q137.4 166.5 137.4 161.15Q137.4 157.95 135.7 155.85Q134 153.75 131.15 152.25Q128.3 150.75 124.8 149.8L107 144.8Q93.25 140.9 86.2 132.62Q79.15 124.35 79.15 113.15Q79.15 103.15 84.25 95.7Q89.35 88.25 98.45 84.07Q107.55 79.9 119.2 79.9Q134.6 79.9 146.45 87.3Q158.3 94.7 163.2 108.05L143.35 117.35Q140.55 110 133.95 105.65Q127.35 101.3 119.05 101.3Q112.45 101.3 108.63 104.25Q104.8 107.2 104.8 112.1Q104.8 115.1 106.4 117.25Q108 119.4 110.95 120.85Q113.9 122.3 117.6 123.4L135.1 128.6Q148.55 132.55 155.78 140.62Q163 148.7 163 160.25Q163 170.1 157.8 177.55Q152.6 185 143.4 189.2Q134.2 193.4 121.8 193.4Z" fill="#f2f3f5"></path>
 <path d="M232.4 193.4Q216.45 193.4 203.38 186.03Q190.3 178.65 182.55 165.8Q174.8 152.95 174.8 136.6Q174.8 120.15 182.53 107.4Q190.25 94.65 203.3 87.27Q216.35 79.9 232.4 79.9Q248.45 79.9 261.43 87.25Q274.4 94.6 282.1 107.35Q289.8 120.1 289.8 136.6Q289.8 153 282.02 165.85Q274.25 178.7 261.27 186.05Q248.3 193.4 232.4 193.4ZM232.4 169.4Q241.25 169.4 248 165.2Q254.75 161 258.65 153.55Q262.55 146.1 262.55 136.6Q262.55 127.1 258.65 119.77Q254.75 112.45 248 108.17Q241.25 103.9 232.4 103.9Q223.55 103.9 216.73 108.17Q209.9 112.45 205.98 119.77Q202.05 127.1 202.05 136.6Q202.05 146.1 205.98 153.55Q209.9 161 216.73 165.2Q223.55 169.4 232.4 169.4Z" fill="#f2f3f5"></path>
@@ -28,169 +31,164 @@
 <circle cx="365.12" cy="51" r="17" fill="#8b7bff"></circle>
 </svg></a>
     <nav aria-label="Main">
-      <a class="opt" href="#life">How it works</a>
-      <a class="opt" href="#proof">The proof</a>
-      <a class="opt" href="#record">The record</a>
-      <a class="btn" href="https://isolinearhq.com/demo/">Book a demo</a>
+      <a href="#life">How it works</a>
+      <a href="#proof">The proof</a>
+      <a href="#record">The record</a>
+      <a href="https://isolinearhq.com/faq/">FAQ</a>
     </nav>
-  </div>
-</header>
+    <a class="btn" href="https://isolinearhq.com/demo/">Book a demo</a>
+  </header>
 
-<main id="content">
-<section class="hero" id="top">
-  <div class="wrap intro">
-    <div class="pitchline">
-      <h1><span>Fork your playbook.</span> <span>Merge what sells.</span></h1>
-      <p class="lede">Anyone on the team can pitch a hypothesis. Isolinear puts it live for some of your seats, inside the AI assistant they already sell with, and compares that cohort’s success rate with everyone else’s. Winners merge into how the whole team sells.</p>
-      <div class="cta"><a class="btn big" href="https://isolinearhq.com/demo/">Book a demo</a><a class="btn big ghost" href="#life">Follow one hypothesis</a></div>
-    </div>
-    <form id="pitch" class="composer">
-      <label for="hyp">What’s your hypothesis?</label>
-      <textarea id="hyp" rows="2" maxlength="110">Open every follow-up with the buyer’s own words from the call</textarea>
-      <div class="seatline"><label for="seats">Live for <output id="seatn" for="seats">18</output> of 48 seats</label><span>picked at random</span></div>
-      <div class="ticks" id="ticks" aria-hidden="true"></div>
-      <input id="seats" type="range" min="4" max="24" step="1" value="18">
-      <button class="btn big" type="submit">Fork main</button>
-      <p id="status" role="status">Try it. Your branch leaves main in the graph.</p>
-    </form>
+  <div class="tag" id="tag-up" aria-hidden="true"></div>
+  <div class="tag" id="tag-main" aria-hidden="true"></div>
+  <div class="tag" id="tag-down" aria-hidden="true"></div>
+
+  <div class="say">
+    <h1 id="h1" aria-label="A/B test how your team sells">A/B test how your team <span id="phrase">handles price</span></h1>
+    <p>Anyone can pitch a hypothesis. It goes live for some of your seats, and if that cohort does better, it merges into how everyone sells.</p>
+    <div class="cta" id="cta"><a class="btn" href="https://isolinearhq.com/demo/">Book a demo</a><a class="btn ghost" href="#life">Follow one hypothesis</a></div>
   </div>
 
-  <div class="graph" id="graph">
-    <canvas id="live" role="img" aria-label="A moving graph of a sales team’s experiments. Main is a cable of 48 strands, one per seat. Groups of strands fork away to test a hypothesis, run beside main for a few weeks, then merge back if they win or close if they do not."></canvas>
-    <div class="tips" aria-hidden="true">
-      <div class="tip" id="tip-up"></div>
-      <div class="tip on" id="tip-main"></div>
-      <div class="tip" id="tip-down"></div>
+  <form id="pitch">
+    <div class="bar" id="bar">
+      <input id="hyp" type="text" maxlength="80" autocomplete="off" aria-label="Your hypothesis" placeholder="What should your team try next?">
+      <div class="step" role="group" aria-label="Seats that get it">
+        <button type="button" id="less" aria-label="Fewer seats">−</button>
+        <output id="seatn" aria-live="polite">18 seats</output>
+        <button type="button" id="more" aria-label="More seats">+</button>
+      </div>
+      <button class="btn" type="submit">Fork main</button>
     </div>
-  </div>
-  <div class="wrap graphfoot">
-    <p>One strand is one seat. The percentage is trials that go on to request a proposal. Simulated team, invented data.</p>
-    <button id="pause" class="btn ghost" type="button">Pause</button>
+    <div class="chips" id="chips"></div>
+    <p id="status" role="status">Pitch one and watch it fork. Simulated team of 48 seats, invented data.</p>
+  </form>
+  <button id="pause" type="button">Pause</button>
+</section>
+
+<section id="always">
+  <div class="wrap">
+    <h2 class="mid">One main.<br>Always something in test.</h2>
+    <p class="sub mid">Two hypotheses can run at once, so nobody waits for a turn. Each merge lifts the line the next one has to beat.</p>
+    <div class="frame">
+      <div class="inner graph" id="graph">
+        <canvas id="live" role="img" aria-label="A moving timeline of experiments. Groups of seats leave main, run for a few weeks, then merge or close."></canvas>
+        <div class="tips" aria-hidden="true"><div class="tip" id="tip-up"></div><div class="tip on" id="tip-main"></div><div class="tip" id="tip-down"></div></div>
+      </div>
+      <div class="cap"><div><h3>Your team’s experiments, as they happen</h3><p>One strand is one seat. The percentage is trials that go on to request a proposal. Invented data.</p></div></div>
+    </div>
   </div>
 </section>
 
 <section id="life">
   <div class="wrap">
-    <h2>The life of one hypothesis</h2>
-    <p class="sub">What forks is a skill: the instructions your team’s AI assistant follows for one job, such as call prep or a proposal. Change the skill and you change what happens on the deal.</p>
-    <canvas id="anatomy" class="still" role="img" aria-label="24 of 48 strands leave main, run beside it for six weeks and merge back, after which all 48 strands carry the change."></canvas>
-    <ol class="steps">
-      <li>
-        <h3>Pitch</h3>
-        <p>A few sentences, in plain words, from whoever has the idea. Paste in a battlecard if you have one.</p>
-        <blockquote class="art">“When Corvanta is in the deal, stop competing on price. Lead with time to go live.”<span>Account executive, mid-market</span></blockquote>
-      </li>
-      <li>
-        <h3>Fork</h3>
-        <p>Isolinear drafts the skill change. A sales leader reads the exact wording and approves it. Nothing goes live unsigned.</p>
-        <div class="art diff" aria-label="Change to the competitive positioning skill">
-          <b>Competitive positioning</b>
+    <h2>The life of<br>one hypothesis</h2>
+    <p class="sub">What forks is a skill: the instructions your team’s AI assistant follows for one job, such as call prep or a proposal.</p>
+    <div class="bento">
+      <article class="frame c5">
+        <div class="inner pitchart">
+          <blockquote>When Corvanta is in the deal, stop competing on price. Lead with time to go live.</blockquote>
+          <div class="who"><i>AE</i><span>Account executive<br>Mid-market</span></div>
+        </div>
+        <div class="cap"><div><h3>Pitch</h3><p>A few sentences from whoever has the idea. Paste in a battlecard if you have one.</p></div></div>
+      </article>
+      <article class="frame c7">
+        <div class="inner diff" aria-label="Change to the competitive positioning skill">
+          <div class="file"><span>Competitive positioning</span><em>Approved by VP of sales</em></div>
+          <p>Before the call, check which vendors are in the deal.</p>
           <del>If Corvanta comes up, match their price.</del>
           <ins>If Corvanta comes up, lead with time to go live: two weeks for us, a quarter for them.</ins>
+          <p>Close with one question about their timeline.</p>
         </div>
-      </li>
-      <li>
-        <h3>Run</h3>
-        <p>The chosen seats get it on their next request. The rest keep today’s skill, over the same weeks, in the same market.</p>
-        <div class="art"><div class="grid" id="g-run" aria-hidden="true"></div><span>24 seats on the branch, 24 on main</span></div>
-      </li>
-      <li>
-        <h3>Merge</h3>
-        <p>If the cohort does better, roll it out. It becomes main, and the next hypothesis forks from there.</p>
-        <div class="art"><div class="grid" id="g-merge" aria-hidden="true"></div><span>All 48 seats, new baseline</span></div>
-      </li>
-    </ol>
+        <div class="cap"><div><h3>Fork</h3><p>Isolinear drafts the change. A sales leader reads the exact wording and approves it. Nothing goes live unsigned.</p></div></div>
+      </article>
+      <article class="frame c7">
+        <div class="inner"><canvas id="anatomy" class="still" role="img" aria-label="24 of 48 strands leave main, run beside it, and merge back. Afterwards all 48 carry the change."></canvas></div>
+        <div class="cap"><div><h3>Run</h3><p>The chosen seats get it on their next request. The rest keep today’s skill, over the same weeks, in the same market.</p></div></div>
+      </article>
+      <article class="frame c5">
+        <div class="inner mergeart"><div class="grid" id="g-merge" aria-hidden="true"></div><p>Live for all 48 seats</p></div>
+        <div class="cap"><div><h3>Merge</h3><p>If the cohort does better, roll it out. It becomes main, and the next hypothesis forks from there.</p></div></div>
+      </article>
+    </div>
   </div>
 </section>
 
-<section id="proof" class="violet">
+<section id="proof">
   <div class="wrap">
-    <div class="head2">
-      <div>
-        <h2><span>Two cohorts.</span> <span>One number between them.</span></h2>
-        <p class="sub">You choose the funnel step before launch and it stays locked. Each dot below is a deal, and the bright ones moved on.</p>
-      </div>
-      <div class="scrub">
-        <label for="week">Week <output id="weekn" for="week">6</output> of 6</label>
-        <input id="week" type="range" min="1" max="6" step="1" value="6">
+    <h2>Two cohorts.<br>One number between them.</h2>
+    <p class="sub">You choose the funnel step before launch and it stays locked. Every test ends in one of five verdicts, in a plain sentence.</p>
+    <div class="frame app">
+      <div class="inner side" id="side" role="group" aria-label="Choose a verdict to look at"></div>
+      <div class="inner stage">
+        <div class="top"><div><h3 id="p-name"></h3><p>Trial activated to proposal requested</p></div>
+          <div class="scrub"><label for="week">Week <output id="weekn" for="week">6</output> of 6</label><input id="week" type="range" min="1" max="6" step="1" value="6"></div></div>
+        <div class="cohorts">
+          <figure><figcaption><span>The branch, 24 seats</span><strong id="r-b"></strong><small id="c-b"></small></figcaption><canvas id="dots-b" role="img" aria-label="Deals worked by the 24 seats on the branch"></canvas></figure>
+          <figure><figcaption><span>Main, 24 seats</span><strong id="r-m"></strong><small id="c-m"></small></figcaption><canvas id="dots-m" role="img" aria-label="Deals worked by the 24 seats on main"></canvas></figure>
+        </div>
+        <p class="verdict" aria-live="polite"><strong id="v-lift"></strong><span id="v-text"></span></p>
       </div>
     </div>
-    <div class="cohorts">
-      <figure>
-        <figcaption><span>The branch, 24 seats</span><strong id="r-b">33.3%</strong><small id="c-b">200 of 600 deals moved on</small></figcaption>
-        <canvas id="dots-b" role="img" aria-label="Deals worked by the 24 seats on the branch"></canvas>
-      </figure>
-      <figure>
-        <figcaption><span>Main, 24 seats</span><strong id="r-m">30.0%</strong><small id="c-m">180 of 600 deals moved on</small></figcaption>
-        <canvas id="dots-m" role="img" aria-label="Deals worked by the 24 seats on main"></canvas>
-      </figure>
-    </div>
-    <p class="verdict" aria-live="polite"><strong id="v-lift">+11%</strong><span id="v-text"></span></p>
-    <p class="fine">Example, invented data. Trial activated to proposal requested, read from your CRM.</p>
-  </div>
-</section>
-
-<section id="verdicts">
-  <div class="wrap">
-    <h2>Every branch ends in one of five ways</h2>
-    <p class="sub">You get the verdict in a plain sentence, such as “the odds are about 8 to 1 that it helps.”</p>
-    <ul class="ends" id="ends"></ul>
+    <p class="fine">Each dot is a deal, and the bright ones moved on. Example, invented data.</p>
   </div>
 </section>
 
 <section id="record">
   <div class="wrap">
-    <h2>Anyone can pitch. The funnel decides.</h2>
-    <p class="sub">A new rep’s hunch and the VP’s conviction get the same fair test. Winners raise the baseline for the next one. Misses stay on the record, so nobody runs the same idea again next year.</p>
-    <div class="log" id="log" role="table" aria-label="Example record of hypotheses, oldest first"></div>
+    <h2>Anyone can pitch.<br>The funnel decides.</h2>
+    <p class="sub">A new rep’s hunch and the VP’s conviction get the same fair test. Misses stay on the record, so nobody runs the same idea again next year.</p>
+    <div class="frame"><div class="inner log" id="log" role="table" aria-label="Example record of hypotheses, oldest first"></div></div>
     <p class="fine">Example, invented data. Each result is measured against main as it stood at the time.</p>
   </div>
 </section>
 
 <section id="trust">
-  <div class="wrap facts">
-    <div><h3>Lives in Claude</h3><p>Your organization installs one plugin. Reps keep working the way they do now.</p></div>
-    <div><h3>Never sees conversations</h3><p>Isolinear serves the approved skill text. It does not see prompts, chats or files.</p></div>
-    <div><h3>Read-only on your CRM</h3><p>It counts deals moving through the step you chose. It never writes anything back.</p></div>
-    <div><h3>Pulls harm by itself</h3><p>On clear harm every seat is back on main without waiting for you, and you hear the same day.</p></div>
+  <div class="wrap">
+    <h2>What it touches,<br>and what it doesn’t</h2>
+    <div class="facts">
+      <div class="frame"><h3>Lives in Claude</h3><p>Your organization installs one plugin. Reps keep working the way they do now.</p></div>
+      <div class="frame"><h3>Never sees conversations</h3><p>It serves the approved skill text. It does not see prompts, chats or files.</p></div>
+      <div class="frame"><h3>Read-only on your CRM</h3><p>It counts deals moving through the step you chose. It never writes back.</p></div>
+      <div class="frame"><h3>Pulls harm by itself</h3><p>On clear harm every seat is back on main, and you hear the same day.</p></div>
+    </div>
   </div>
 </section>
 
-<section id="demo" class="lime">
-  <div class="wrap close">
+<section id="demo">
+  <div class="close">
+    <canvas id="ropeend" aria-hidden="true"></canvas>
     <div>
-      <h2>Bring a hypothesis. Leave with a verdict.</h2>
-      <p>We are taking on our first design partners. In a 30-minute demo you pitch a change of your own and follow it all the way to a verdict, on a simulated company with nothing to connect.</p>
-      <a class="btn big ink" href="https://isolinearhq.com/demo/">Book a demo</a>
+      <h2>Bring a hypothesis.<br>Leave with a verdict.</h2>
+      <p>We are taking on our first design partners. In a 30-minute demo you pitch a change of your own and follow it to a verdict, on a simulated company with nothing to connect.</p>
+      <a class="btn" href="https://isolinearhq.com/demo/">Book a demo</a>
     </div>
-    <div>
-      <h3>It is a fit if</h3>
-      <ul>
-        <li>Your sales team has 30 or more people</li>
-        <li>AI is already part of how the team works, every day</li>
-        <li>You are willing to put your own beliefs to the test</li>
-      </ul>
-    </div>
+    <ul aria-label="It is a fit if"><li>Your sales team has 30 or more people</li><li>AI is already part of the work, every day</li><li>You will put your own beliefs to the test</li></ul>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p>Isolinear. Change how your team sells. Keep what works. Go again.</p>
-    <nav aria-label="Footer">
-      <a href="https://isolinearhq.com/ab-testing-sales-playbooks/">A/B testing a sales playbook</a>
-      <a href="https://isolinearhq.com/ai-sales-skills/">AI sales skills</a>
-      <a href="https://isolinearhq.com/claude-plugin-for-sales-teams/">Claude plugin for sales teams</a>
-      <a href="https://isolinearhq.com/sales-experimentation-software/">Sales experimentation software</a>
-      <a href="https://isolinearhq.com/roll-out-to-half-the-team/">Rolling out to half the team</a>
-      <a href="https://isolinearhq.com/test-driven-sales/">Test-driven sales</a>
-      <a href="https://isolinearhq.com/compare/">How it compares</a>
-      <a href="https://isolinearhq.com/faq/">FAQ</a>
-    </nav>
+    <div><a class="logo" href="#top" aria-label="Isolinear home"><svg viewBox="0 0 839.7 225" width="134" height="36" aria-hidden="true">
+<rect x="34" y="82.3" width="26.25" height="108.7" fill="#f2f3f5"></rect>
+<path d="M121.8 193.4Q104.45 193.4 91.58 185.07Q78.7 176.75 73.8 162.6L93.45 153.3Q97.75 162.35 105.23 167.55Q112.7 172.75 121.8 172.75Q129 172.75 133.2 169.62Q137.4 166.5 137.4 161.15Q137.4 157.95 135.7 155.85Q134 153.75 131.15 152.25Q128.3 150.75 124.8 149.8L107 144.8Q93.25 140.9 86.2 132.62Q79.15 124.35 79.15 113.15Q79.15 103.15 84.25 95.7Q89.35 88.25 98.45 84.07Q107.55 79.9 119.2 79.9Q134.6 79.9 146.45 87.3Q158.3 94.7 163.2 108.05L143.35 117.35Q140.55 110 133.95 105.65Q127.35 101.3 119.05 101.3Q112.45 101.3 108.63 104.25Q104.8 107.2 104.8 112.1Q104.8 115.1 106.4 117.25Q108 119.4 110.95 120.85Q113.9 122.3 117.6 123.4L135.1 128.6Q148.55 132.55 155.78 140.62Q163 148.7 163 160.25Q163 170.1 157.8 177.55Q152.6 185 143.4 189.2Q134.2 193.4 121.8 193.4Z" fill="#f2f3f5"></path>
+<path d="M232.4 193.4Q216.45 193.4 203.38 186.03Q190.3 178.65 182.55 165.8Q174.8 152.95 174.8 136.6Q174.8 120.15 182.53 107.4Q190.25 94.65 203.3 87.27Q216.35 79.9 232.4 79.9Q248.45 79.9 261.43 87.25Q274.4 94.6 282.1 107.35Q289.8 120.1 289.8 136.6Q289.8 153 282.02 165.85Q274.25 178.7 261.27 186.05Q248.3 193.4 232.4 193.4ZM232.4 169.4Q241.25 169.4 248 165.2Q254.75 161 258.65 153.55Q262.55 146.1 262.55 136.6Q262.55 127.1 258.65 119.77Q254.75 112.45 248 108.17Q241.25 103.9 232.4 103.9Q223.55 103.9 216.73 108.17Q209.9 112.45 205.98 119.77Q202.05 127.1 202.05 136.6Q202.05 146.1 205.98 153.55Q209.9 161 216.73 165.2Q223.55 169.4 232.4 169.4Z" fill="#f2f3f5"></path>
+<path d="M305.6 191V39.6H331.85V191Z" fill="#f2f3f5"></path>
+<rect x="352" y="82.3" width="26.25" height="108.7" fill="#f2f3f5"></rect>
+<path d="M398.4 191V82.3H423.15V103.7L421.1 99.9Q424.95 89.95 433.6 84.92Q442.25 79.9 453.8 79.9Q465.95 79.9 475.2 85.1Q484.45 90.3 489.67 99.55Q494.9 108.8 494.9 121V191H468.65V127.2Q468.65 119.95 465.9 114.8Q463.15 109.65 458.19 106.77Q453.22 103.9 446.76 103.9Q440.3 103.9 435.25 106.77Q430.2 109.65 427.42 114.82Q424.65 120 424.65 127.2V191Z" fill="#f2f3f5"></path>
+<path d="M564.65 193.4Q547.85 193.4 535.23 185.8Q522.6 178.2 515.6 165.25Q508.6 152.3 508.6 136.4Q508.6 120.05 515.77 107.32Q522.95 94.6 535.17 87.25Q547.4 79.9 562.75 79.9Q575.4 79.9 585.17 84.05Q594.95 88.2 601.73 95.57Q608.5 102.95 612.05 112.5Q615.6 122.05 615.6 133Q615.6 135.9 615.33 138.85Q615.05 141.8 614.35 144.1H530.35V124.1H599.45L587 133.4Q588.95 124.2 586.23 117Q583.5 109.8 577.38 105.6Q571.25 101.4 562.75 101.4Q554.4 101.4 548.08 105.55Q541.75 109.7 538.45 117.57Q535.15 125.45 535.85 136.6Q535 146.7 538.52 154.32Q542.05 161.95 548.92 166.18Q555.8 170.4 564.95 170.4Q573.9 170.4 580.17 166.6Q586.45 162.8 590.1 156.5L611.3 166.75Q608.1 174.55 601.28 180.57Q594.45 186.6 585.12 190Q575.8 193.4 564.65 193.4Z" fill="#f2f3f5"></path>
+<path d="M664.1 193.4Q652.7 193.4 644.25 189.57Q635.8 185.75 631.2 178.72Q626.6 171.7 626.6 162.15Q626.6 153.15 630.65 146.1Q634.7 139.05 643.12 134.25Q651.55 129.45 664.25 127.45L699.8 121.65V141.55L669.2 146.9Q661.5 148.3 657.67 151.82Q653.85 155.35 653.85 161.25Q653.85 166.8 658.12 170.15Q662.4 173.5 668.85 173.5Q677.15 173.5 683.4 169.93Q689.65 166.35 693.12 160.22Q696.6 154.1 696.6 146.7V118.6Q696.6 111.55 691.17 106.9Q685.75 102.25 676.65 102.25Q668.2 102.25 661.77 106.78Q655.35 111.3 652.35 118.65L630.95 108.25Q634.1 99.65 640.98 93.3Q647.85 86.95 657.3 83.42Q666.75 79.9 677.7 79.9Q691 79.9 701.23 84.8Q711.45 89.7 717.15 98.4Q722.85 107.1 722.85 118.6V191H698.1V172.45L703.75 172.1Q699.45 179 693.62 183.75Q687.8 188.5 680.42 190.95Q673.05 193.4 664.1 193.4Z" fill="#f2f3f5"></path>
+<path d="M743 191V82.3H767.75V106.35L765.75 102.85Q769.4 90.6 777.55 85.82Q785.7 81.05 797 81.05H803.5V104.3H794.1Q782.95 104.3 776.1 111.12Q769.25 117.95 769.25 130.4V191Z" fill="#f2f3f5"></path>
+<circle cx="47.12" cy="51" r="17" fill="#c6f432"></circle>
+<circle cx="365.12" cy="51" r="17" fill="#8b7bff"></circle>
+</svg></a><p>Change how your team sells.<br>Keep what works. Go again.</p></div>
+    <nav aria-label="Product"><b>Product</b><a href="https://isolinearhq.com/ab-testing-sales-playbooks/">A/B testing a sales playbook</a><a href="https://isolinearhq.com/ai-sales-skills/">AI sales skills</a><a href="https://isolinearhq.com/claude-plugin-for-sales-teams/">Claude plugin for sales teams</a></nav>
+    <nav aria-label="Guides"><b>Guides</b><a href="https://isolinearhq.com/sales-experimentation-software/">Sales experimentation software</a><a href="https://isolinearhq.com/roll-out-to-half-the-team/">Rolling out to half the team</a><a href="https://isolinearhq.com/test-driven-sales/">Test-driven sales</a></nav>
+    <nav aria-label="More"><b>More</b><a href="https://isolinearhq.com/compare/">How it compares</a><a href="https://isolinearhq.com/faq/">FAQ</a><a href="https://isolinearhq.com/demo/">Book a demo</a></nav>
     <p class="fine">© 2026 Isolinear</p>
   </div>
 </footer>
+<script src="hero.js"></script>
 <script src="graph.js"></script>
 </body>
 </html>
